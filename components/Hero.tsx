@@ -83,7 +83,7 @@ export function Hero() {
 
         <div className="mag-hero__stage">
           <h1 className="mag-hero__wordmark hero-enter" style={{ animationDelay: "100ms" }}>
-            <span aria-hidden="true">PORTFÓLIO</span>
+            <span aria-hidden="true">Larissa</span>
             <span className="sr-only">
               Larissa Tattoo — Portfólio de traço fino, mini realismo e fechamentos em Águas Claras, Brasília
             </span>
