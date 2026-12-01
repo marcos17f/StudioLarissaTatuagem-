@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   GALLERY,
   GALLERY_CATEGORIES,
@@ -19,6 +19,7 @@ export function Gallery() {
   const [filter, setFilter] = useState<Filter>("Todas");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const counts = useMemo(() => {
     const map: Record<Filter, number> = {
@@ -111,7 +112,7 @@ export function Gallery() {
       </div>
 
       <div className="gallery-toolbar" data-anime="fade-up">
-        <div className="chips" role="group" aria-label="Filtrar trabalhos">
+        <div className="chips gallery-filters" role="group" aria-label="Filtrar trabalhos">
           {FILTERS.map((option) => (
             <button
               key={option}
@@ -255,7 +256,20 @@ export function Gallery() {
               </>
             )}
 
-            <div className="lightbox__stage">
+            <div
+              className="lightbox__stage"
+              onTouchStart={(event) => {
+                touchStartX.current = event.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(event) => {
+                const startX = touchStartX.current;
+                const endX = event.changedTouches[0]?.clientX ?? null;
+                touchStartX.current = null;
+                if (startX === null || endX === null || items.length <= 1) return;
+                const diff = startX - endX;
+                if (Math.abs(diff) > 40) stepLightbox(diff > 0 ? 1 : -1);
+              }}
+            >
               <Image
                 key={activeItem.src}
                 src={activeItem.src}

@@ -48,7 +48,7 @@ export function Booking() {
                 (datas ilustrativas)
               </span>
             </div>
-            <div className="chips">
+            <div className="chips days-grid">
               {BOOKING_DAYS.map((day) => (
                 <button
                   key={day.id}

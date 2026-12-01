@@ -123,9 +123,20 @@ export function Header() {
         aria-label="Menu de navegação"
         aria-hidden={!menuOpen}
       >
-        <div className="drawer__brand">
-          <Sparkle size={22} className="brand__icon" />
-          <span>{SITE.name}</span>
+        <div className="drawer__header">
+          <div className="drawer__brand">
+            <Sparkle size={22} className="brand__icon" />
+            <span>{SITE.name}</span>
+          </div>
+          <button
+            type="button"
+            className="drawer__close"
+            tabIndex={menuOpen ? 0 : -1}
+            aria-label="Fechar menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            ×
+          </button>
         </div>
 
         <nav className="drawer__nav" aria-label="Links do menu">

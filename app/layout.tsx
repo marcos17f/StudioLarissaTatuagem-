@@ -1,10 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Larissa Tattoo — traço fino e mini realismo",
   description:
     "Tatuagens em traço fino e mini realismo, com atendimento exclusivo feminino. Peça seu orçamento e agende com sinal.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0f0d12",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
