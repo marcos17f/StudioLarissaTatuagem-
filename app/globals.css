@@ -476,7 +476,6 @@ img { max-width: 100%; }
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.72));
 }
 
 .mag-hero__left {
