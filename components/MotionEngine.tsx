@@ -114,12 +114,32 @@ export function MotionEngine() {
 
     document.addEventListener("click", handleAnchorClick);
 
+    // 4) Aura luminosa sutil seguindo o ponteiro nos cards (somente dispositivos com hover)
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    const handlePointerMove = (event: PointerEvent) => {
+      if (reducedMotion || !canHover) return;
+      const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+        ".ed-card, .ed-tool-card, .ed-quote-card",
+      );
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${(event.clientX - rect.left).toFixed(0)}px`);
+      card.style.setProperty("--my", `${(event.clientY - rect.top).toFixed(0)}px`);
+    };
+
+    if (canHover) {
+      document.addEventListener("pointermove", handlePointerMove, { passive: true });
+    }
+
     return () => {
       io?.disconnect();
       mo?.disconnect();
       window.removeEventListener("scroll", requestTick);
       window.removeEventListener("resize", requestTick);
       document.removeEventListener("click", handleAnchorClick);
+      if (canHover) {
+        document.removeEventListener("pointermove", handlePointerMove);
+      }
     };
   }, []);
 

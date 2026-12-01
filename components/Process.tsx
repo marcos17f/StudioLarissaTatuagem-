@@ -51,6 +51,10 @@ export function Process() {
 
         <div className="ed-process__emblem" data-anime="fade-up" style={{ transitionDelay: "180ms" }}>
           <div className="ed-orbit">
+            <span className="ed-orbit__ring" aria-hidden="true">
+              <i className="ed-orbit__star ed-orbit__star--a">✦</i>
+              <i className="ed-orbit__star ed-orbit__star--b">✦</i>
+            </span>
             <div className="ed-orbit__bloom">
               <Image
                 src="/images/peonias-ombro.jpg"

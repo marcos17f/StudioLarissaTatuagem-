@@ -3,7 +3,55 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/data";
+import { smoothScrollTo } from "@/lib/scroll";
 import { BotanicalOrnament } from "./BotanicalOrnament";
+
+const FLOATING_WORKS = [
+  {
+    src: "/images/borboleta-costas.jpg",
+    label: "Fechamento",
+    slot: "tl",
+    depth: 18,
+  },
+  {
+    src: "/images/peonias-ombro.jpg",
+    label: "Botânica",
+    slot: "tr",
+    depth: -22,
+  },
+  {
+    src: "/images/gueixa-costas.jpg",
+    label: "Traço fino",
+    slot: "ml",
+    depth: 26,
+  },
+  {
+    src: "/images/leao-braco.jpg",
+    label: "Mini realismo",
+    slot: "mr",
+    depth: -16,
+  },
+] as const;
+
+const FLOATING_SPARKS = [
+  { left: "10%", top: "24%", delay: "0s", duration: "7.5s", size: 10 },
+  { left: "24%", top: "62%", delay: "1.4s", duration: "9s", size: 8 },
+  { left: "34%", top: "18%", delay: "2.2s", duration: "8.2s", size: 12 },
+  { left: "66%", top: "16%", delay: "0.8s", duration: "8.8s", size: 11 },
+  { left: "78%", top: "54%", delay: "2.8s", duration: "7.8s", size: 9 },
+  { left: "88%", top: "26%", delay: "1.1s", duration: "9.4s", size: 10 },
+  { left: "18%", top: "42%", delay: "3.1s", duration: "10s", size: 7 },
+  { left: "82%", top: "70%", delay: "0.4s", duration: "8.5s", size: 8 },
+] as const;
+
+const MARQUEE_ITEMS = [
+  "Traço fino",
+  "Mini realismo",
+  "Fechamentos de costas",
+  "Coberturas delicadas",
+  "100% atendimento feminino",
+  "Águas Claras · Brasília",
+] as const;
 
 function AnimatedStat({
   target,
@@ -57,9 +105,52 @@ function AnimatedStat({
 }
 
 export function Hero() {
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    setPointer({ x, y });
+  };
+
+  const resetPointer = () => setPointer({ x: 0, y: 0 });
+
   return (
-    <section id="topo" className="mag-hero">
+    <section
+      id="topo"
+      className="mag-hero"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={resetPointer}
+    >
       <div className="mag-hero__bg" aria-hidden="true" />
+      <div
+        className="mag-hero__aura"
+        aria-hidden="true"
+        style={{
+          transform: `translate3d(${(pointer.x * 36).toFixed(1)}px, ${(pointer.y * 28).toFixed(1)}px, 0)`,
+        }}
+      />
+
+      {/* Partículas / estrelinhas flutuantes no fundo */}
+      <div className="hero-sparks" aria-hidden="true">
+        {FLOATING_SPARKS.map((spark, i) => (
+          <span
+            key={i}
+            className="hero-spark"
+            style={{
+              left: spark.left,
+              top: spark.top,
+              fontSize: spark.size,
+              animationDelay: spark.delay,
+              animationDuration: spark.duration,
+            }}
+          >
+            ✦
+          </span>
+        ))}
+      </div>
+
       <BotanicalOrnament
         variant="branch"
         position="left"
@@ -86,11 +177,49 @@ export function Hero() {
         </div>
 
         <div className="mag-hero__stage">
+          {/* Mini quadros flutuantes de tatuagens reais com parallax no mouse */}
+          <div className="hero-floats" aria-hidden="true">
+            {FLOATING_WORKS.map((work) => (
+              <div
+                key={work.src}
+                className={`hero-float hero-float--${work.slot}`}
+                style={{
+                  transform: `translate3d(${(pointer.x * work.depth).toFixed(1)}px, ${(pointer.y * work.depth).toFixed(1)}px, 0)`,
+                }}
+              >
+                <a
+                  href="#galeria"
+                  tabIndex={-1}
+                  className="hero-float__card"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    smoothScrollTo("#galeria");
+                  }}
+                >
+                  <div className="hero-float__img-wrap">
+                    <Image
+                      src={work.src}
+                      alt=""
+                      width={130}
+                      height={165}
+                    />
+                  </div>
+                  <span className="hero-float__tag">{work.label}</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
           <div
             className="mag-hero__portrait hero-enter"
             style={{ animationDelay: "100ms" }}
           >
-            <div className="mag-hero__vignette">
+            <div
+              className="mag-hero__vignette"
+              style={{
+                transform: `translate3d(${(pointer.x * -10).toFixed(1)}px, ${(pointer.y * -8).toFixed(1)}px, 0)`,
+              }}
+            >
               <Image
                 src="/images/larissa-artista.jpg"
                 alt="Larissa, tatuadora especialista em traço fino e mini realismo"
@@ -127,7 +256,7 @@ export function Hero() {
                 <span>Brasília · DF</span>
               </div>
               <span className="mag-hero__globe" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                   <circle cx="12" cy="12" r="9.5" />
                   <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
                   <path d="M2.8 9.2h18.4M2.8 14.8h18.4" />
@@ -150,6 +279,22 @@ export function Hero() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Faixa editorial flutuante (marquee infinito) */}
+      <div className="ed-marquee" aria-hidden="true">
+        <div className="ed-marquee__track">
+          {[0, 1, 2].map((repeat) => (
+            <div key={repeat} className="ed-marquee__group">
+              {MARQUEE_ITEMS.map((item) => (
+                <span key={`${repeat}-${item}`} className="ed-marquee__item">
+                  <span>{item}</span>
+                  <i className="ed-star">✦</i>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>
