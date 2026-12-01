@@ -76,34 +76,17 @@ export function Hero() {
       />
 
       <div className="container mag-hero__inner">
+        <h1 className="sr-only">
+          Larissa Tattoo — Portfólio de traço fino, mini realismo e fechamentos em Águas Claras, Brasília
+        </h1>
+
         <div className="mag-hero__meta hero-enter" style={{ animationDelay: "40ms" }}>
           <span>Traço fino &amp; mini realismo</span>
           <span>Atendimento exclusivo feminino</span>
         </div>
 
         <div className="mag-hero__stage">
-          <h1 className="mag-hero__wordmark hero-enter" style={{ animationDelay: "100ms" }}>
-            <span aria-hidden="true">Larissa</span>
-            <span className="sr-only">
-              Larissa Tattoo — Portfólio de traço fino, mini realismo e fechamentos em Águas Claras, Brasília
-            </span>
-          </h1>
-
-          <div
-            className="mag-hero__portrait hero-enter"
-            style={{ animationDelay: "180ms" }}
-          >
-            <Image
-              src="/images/larissa-hero.png"
-              alt="Larissa, tatuadora especialista em traço fino e mini realismo"
-              width={820}
-              height={778}
-              priority
-              className="mag-hero__img"
-            />
-          </div>
-
-          <div className="mag-hero__left hero-enter" style={{ animationDelay: "260ms" }}>
+          <div className="mag-hero__left hero-enter" style={{ animationDelay: "180ms" }}>
             <p className="mag-hero__manifesto">
               Traços finos que contam a sua história na pele.
             </p>
@@ -116,7 +99,23 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="mag-hero__right hero-enter" style={{ animationDelay: "320ms" }}>
+          <div
+            className="mag-hero__portrait hero-enter"
+            style={{ animationDelay: "100ms" }}
+          >
+            <div className="mag-hero__photo-frame">
+              <Image
+                src="/images/larissa-artista.jpg"
+                alt="Larissa, tatuadora especialista em traço fino e mini realismo"
+                width={560}
+                height={620}
+                priority
+                className="mag-hero__img"
+              />
+            </div>
+          </div>
+
+          <div className="mag-hero__right hero-enter" style={{ animationDelay: "240ms" }}>
             <p className="mag-hero__bio">
               Tatuadora especialista em traço fino, mini realismo e coberturas
               delicadas. Cada projeto nasce sob medida para o seu corpo.

@@ -14,7 +14,6 @@
   --ink: #0d080a;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-display: "Bodoni Moda", Georgia, serif;
-  --font-tattoo: "UnifrakturMaguntia", Georgia, serif;
   --font-script: "Great Vibes", Georgia, cursive;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 }
@@ -457,53 +456,55 @@ img { max-width: 100%; }
 
 .mag-hero__stage {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 410px) minmax(0, 1fr);
   align-items: center;
-  min-height: 610px;
-  padding-top: 8px;
-}
-
-.mag-hero__wordmark {
-  margin: 0;
-  width: 100%;
-  text-align: center;
-  font-family: var(--font-tattoo);
-  font-size: clamp(84px, 17.5vw, 240px);
-  font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: var(--champagne);
-  user-select: none;
-  z-index: 1;
-  text-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.65),
-    0 0 70px rgba(143, 36, 54, 0.32);
+  gap: 36px;
+  padding-block: 24px 48px;
 }
 
 .mag-hero__portrait {
   position: relative;
   z-index: 2;
-  width: min(500px, 84%);
-  margin-top: clamp(-142px, -11vw, -48px);
+  width: 100%;
   display: flex;
   justify-content: center;
+  padding: 0 12px 12px 0;
+}
+.mag-hero__photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  background: var(--card);
+}
+.mag-hero__photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 1px solid var(--line-strong);
   pointer-events: none;
+  transition: transform 0.45s var(--ease-out), border-color 0.35s ease;
+}
+.mag-hero__photo-frame:hover::before {
+  transform: translate(4px, 4px);
+  border-color: var(--champagne);
 }
 .mag-hero__img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.72));
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1px solid var(--line);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
 }
 
 .mag-hero__left {
-  position: absolute;
-  left: 0;
-  bottom: 36px;
+  position: relative;
   z-index: 3;
-  max-width: 285px;
+  max-width: 300px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -528,11 +529,10 @@ img { max-width: 100%; }
 }
 
 .mag-hero__right {
-  position: absolute;
-  right: 0;
-  bottom: 36px;
+  position: relative;
   z-index: 3;
-  max-width: 270px;
+  justify-self: end;
+  max-width: 280px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -1564,20 +1564,29 @@ a.ed-contact-row:hover { color: var(--champagne); }
 
   /* Hero magazine empilhado com equilibrio no tablet/mobile */
   .mag-hero__stage {
-    min-height: auto;
-    padding-bottom: 36px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-block: 16px 36px;
   }
-  .mag-hero__left,
-  .mag-hero__right {
-    position: static;
+  .mag-hero__portrait {
+    order: 1;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .mag-hero__left {
+    order: 2;
     max-width: 100%;
     width: 100%;
     align-items: center;
     text-align: center;
   }
-  .mag-hero__left { margin-top: 10px; }
   .mag-hero__right {
-    margin-top: 24px;
+    order: 3;
+    justify-self: stretch;
+    max-width: 100%;
+    width: 100%;
+    align-items: center;
+    text-align: center;
     padding-top: 22px;
     border-top: 1px solid var(--line);
   }
@@ -1601,12 +1610,12 @@ a.ed-contact-row:hover { color: var(--champagne); }
     letter-spacing: 0.14em;
     gap: 8px;
   }
-  .mag-hero__wordmark {
-    font-size: clamp(68px, 21vw, 108px);
-  }
   .mag-hero__portrait {
-    width: min(330px, 92%);
-    margin-top: clamp(-56px, -10vw, -32px);
+    max-width: 310px;
+    padding: 0 10px 10px 0;
+  }
+  .mag-hero__photo-frame::before {
+    inset: 10px -10px -10px 10px;
   }
   .mag-hero__manifesto { font-size: 14px; max-width: 300px; }
   .mag-hero__left .pill-btn { width: 100%; max-width: 300px; }
