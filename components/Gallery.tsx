@@ -163,6 +163,7 @@ export function Gallery() {
               <button
                 type="button"
                 className="tile__trigger"
+                data-parallax-img="14"
                 aria-label={`Ampliar foto ${num}: ${item.title}`}
                 onClick={() => setLightboxIndex(idx)}
               >

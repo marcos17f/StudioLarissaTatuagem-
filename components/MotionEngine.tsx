@@ -67,16 +67,32 @@ export function MotionEngine() {
 
       if (reducedMotion) return;
 
-      const viewportCenter = window.innerHeight * 0.5;
+      const viewportHeight = window.innerHeight || 800;
+      const viewportCenter = viewportHeight * 0.5;
+      const isMobile = window.innerWidth < 768;
+      const factor = isMobile ? 0.5 : 1;
+
+      // 2a) Hero Parallax Cortina (camadas em velocidades diferentes)
+      const heroEl = document.querySelector<HTMLElement>("#topo");
+      if (heroEl) {
+        const heroHeight = heroEl.offsetHeight || viewportHeight;
+        const heroScroll = Math.min(heroHeight, Math.max(0, y));
+        const heroProgress = Math.min(1, heroScroll / (heroHeight * 0.85));
+
+        heroEl.style.setProperty("--hero-y", `${(heroScroll * factor).toFixed(1)}px`);
+        heroEl.style.setProperty("--hero-p", heroProgress.toFixed(3));
+      }
+
+      // 2b) Ornamentos botânicos com parallax
       document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
         const axis = el.dataset.parallax;
-        const speed = Number(el.dataset.parallaxSpeed ?? "0.25");
+        const speed = Number(el.dataset.parallaxSpeed ?? "0.25") * factor;
         const parent = el.parentElement;
         if (!parent) return;
 
         const rect = parent.getBoundingClientRect();
         const delta = (rect.top + rect.height * 0.5 - viewportCenter) * speed;
-        const clamped = Math.max(-140, Math.min(140, delta));
+        const clamped = Math.max(-160, Math.min(160, delta));
 
         if (axis === "x") {
           const isLeft = el.classList.contains("botanical--left");
@@ -85,6 +101,17 @@ export function MotionEngine() {
         } else {
           el.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
         }
+      });
+
+      // 2c) Efeito janela parallax dentro de molduras de fotos (Galeria, Processo e Rodapé)
+      document.querySelectorAll<HTMLElement>("[data-parallax-img]").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > viewportHeight + 120) return;
+
+        const maxShift = Number(el.dataset.parallaxImg ?? "16") * factor;
+        const normalized = (rect.top + rect.height * 0.5 - viewportCenter) / viewportHeight;
+        const shift = Math.max(-maxShift, Math.min(maxShift, normalized * maxShift * 1.65));
+        el.style.setProperty("--py", `${shift.toFixed(1)}px`);
       });
     };
 

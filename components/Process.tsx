@@ -55,7 +55,7 @@ export function Process() {
               <i className="ed-orbit__star ed-orbit__star--a">✦</i>
               <i className="ed-orbit__star ed-orbit__star--b">✦</i>
             </span>
-            <div className="ed-orbit__bloom">
+            <div className="ed-orbit__bloom" data-parallax-img="18">
               <Image
                 src="/images/peonias-ombro.jpg"
                 alt="Detalhe floral em traço fino da Larissa"

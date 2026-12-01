@@ -66,7 +66,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="ed-footer__portrait" data-anime="fade-up" style={{ transitionDelay: "180ms" }}>
+        <div className="ed-footer__portrait" data-parallax-img="20" data-anime="fade-up" style={{ transitionDelay: "180ms" }}>
           <Image
             src="/images/larissa-bw.jpg"
             alt="Retrato em preto e branco da tatuadora Larissa"
