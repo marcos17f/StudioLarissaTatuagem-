@@ -456,55 +456,35 @@ img { max-width: 100%; }
 
 .mag-hero__stage {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 410px) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 36px;
-  padding-block: 24px 48px;
+  justify-content: flex-end;
+  min-height: 540px;
+  padding-top: 12px;
 }
 
 .mag-hero__portrait {
   position: relative;
   z-index: 2;
-  width: 100%;
+  width: min(560px, 86%);
   display: flex;
   justify-content: center;
-  padding: 0 12px 12px 0;
-}
-.mag-hero__photo-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 4.5;
-  background: var(--card);
-}
-.mag-hero__photo-frame::before {
-  content: "";
-  position: absolute;
-  inset: 12px -12px -12px 12px;
-  border: 1px solid var(--line-strong);
   pointer-events: none;
-  transition: transform 0.45s var(--ease-out), border-color 0.35s ease;
-}
-.mag-hero__photo-frame:hover::before {
-  transform: translate(4px, 4px);
-  border-color: var(--champagne);
 }
 .mag-hero__img {
-  position: relative;
-  z-index: 1;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  border: 1px solid var(--line);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
+  height: auto;
+  filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.72));
 }
 
 .mag-hero__left {
-  position: relative;
+  position: absolute;
+  left: 0;
+  bottom: 36px;
   z-index: 3;
-  max-width: 300px;
+  max-width: 285px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -529,10 +509,11 @@ img { max-width: 100%; }
 }
 
 .mag-hero__right {
-  position: relative;
+  position: absolute;
+  right: 0;
+  bottom: 36px;
   z-index: 3;
-  justify-self: end;
-  max-width: 280px;
+  max-width: 270px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -1564,29 +1545,23 @@ a.ed-contact-row:hover { color: var(--champagne); }
 
   /* Hero magazine empilhado com equilibrio no tablet/mobile */
   .mag-hero__stage {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    padding-block: 16px 36px;
+    min-height: auto;
+    padding-bottom: 36px;
   }
   .mag-hero__portrait {
-    order: 1;
-    max-width: 360px;
-    margin: 0 auto;
+    width: min(420px, 92%);
   }
-  .mag-hero__left {
-    order: 2;
-    max-width: 100%;
-    width: 100%;
-    align-items: center;
-    text-align: center;
-  }
+  .mag-hero__left,
   .mag-hero__right {
-    order: 3;
-    justify-self: stretch;
+    position: static;
     max-width: 100%;
     width: 100%;
     align-items: center;
     text-align: center;
+  }
+  .mag-hero__left { margin-top: 8px; }
+  .mag-hero__right {
+    margin-top: 24px;
     padding-top: 22px;
     border-top: 1px solid var(--line);
   }
@@ -1611,11 +1586,7 @@ a.ed-contact-row:hover { color: var(--champagne); }
     gap: 8px;
   }
   .mag-hero__portrait {
-    max-width: 310px;
-    padding: 0 10px 10px 0;
-  }
-  .mag-hero__photo-frame::before {
-    inset: 10px -10px -10px 10px;
+    width: min(350px, 94%);
   }
   .mag-hero__manifesto { font-size: 14px; max-width: 300px; }
   .mag-hero__left .pill-btn { width: 100%; max-width: 300px; }

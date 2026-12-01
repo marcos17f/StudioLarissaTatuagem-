@@ -86,7 +86,21 @@ export function Hero() {
         </div>
 
         <div className="mag-hero__stage">
-          <div className="mag-hero__left hero-enter" style={{ animationDelay: "180ms" }}>
+          <div
+            className="mag-hero__portrait hero-enter"
+            style={{ animationDelay: "100ms" }}
+          >
+            <Image
+              src="/images/larissa-hero.png"
+              alt="Larissa, tatuadora especialista em traço fino e mini realismo"
+              width={820}
+              height={778}
+              priority
+              className="mag-hero__img"
+            />
+          </div>
+
+          <div className="mag-hero__left hero-enter" style={{ animationDelay: "200ms" }}>
             <p className="mag-hero__manifesto">
               Traços finos que contam a sua história na pele.
             </p>
@@ -99,23 +113,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div
-            className="mag-hero__portrait hero-enter"
-            style={{ animationDelay: "100ms" }}
-          >
-            <div className="mag-hero__photo-frame">
-              <Image
-                src="/images/larissa-artista.jpg"
-                alt="Larissa, tatuadora especialista em traço fino e mini realismo"
-                width={560}
-                height={620}
-                priority
-                className="mag-hero__img"
-              />
-            </div>
-          </div>
-
-          <div className="mag-hero__right hero-enter" style={{ animationDelay: "240ms" }}>
+          <div className="mag-hero__right hero-enter" style={{ animationDelay: "260ms" }}>
             <p className="mag-hero__bio">
               Tatuadora especialista em traço fino, mini realismo e coberturas
               delicadas. Cada projeto nasce sob medida para o seu corpo.
