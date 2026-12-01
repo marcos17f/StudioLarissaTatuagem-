@@ -1,86 +1,51 @@
-import Image from "next/image";
-import { SITE } from "@/lib/data";
-import { BotanicalOrnament } from "./BotanicalOrnament";
-
-const FACTS = [
+const PILLARS = [
   {
-    title: "Do orçamento à sessão",
-    text: "Você conversa sobre o desenho com calma, sem pressão para fechar.",
+    quote:
+      "Você conversa sobre a ideia, o tamanho e o caimento no corpo com calma, sem pressa nem pressão para fechar.",
+    label: "Do orçamento à sessão",
+    meta: "Escuta individual",
   },
   {
-    title: "Traço fino, com intenção",
-    text: "Cada região pede um tamanho e uma espessura de linha. Isso é conversado antes.",
+    quote:
+      "Cada região pede uma espessura de linha e um sombreado próprios para que o traço continue delicado com o passar dos anos.",
+    label: "Traço fino com intenção",
+    meta: "Técnica e durabilidade",
   },
   {
-    title: "Cuidados depois da sessão",
-    text: "Orientações de cicatrização para o traço continuar bonito.",
+    quote:
+      "Ambiente exclusivo feminino pensado para acolher desde a primeira tatuagem até grandes fechamentos, com guia completo de pós-sessão.",
+    label: "Espaço 100% feminino",
+    meta: "Águas Claras · Brasília",
   },
-];
+] as const;
 
 export function Attendance() {
   return (
-    <section id="atendimento" className="section section--surface section-rel">
-      <BotanicalOrnament
-        variant="spray"
-        position="left"
-        parallaxAxis="x"
-        parallaxSpeed={0.35}
-        className="botanical--attendance-left"
-      />
-      <BotanicalOrnament
-        variant="branch"
-        position="right"
-        parallaxAxis="y"
-        parallaxSpeed={-0.3}
-        className="botanical--attendance-right"
-      />
+    <section id="atendimento" className="ed-band">
+      <div className="ed-band__head" data-anime="fade-down">
+        <div className="ed-kicker">
+          <span>Atendimento exclusivo feminino</span>
+          <span className="ed-star" aria-hidden="true">✦</span>
+        </div>
+        <span className="ed-kicker__muted">Um espaço pensado para mulheres</span>
+      </div>
 
-      <div className="container attendance-grid" style={{ position: "relative", zIndex: 1 }}>
-        <div className="artist-portrait" data-anime="fade-up">
-          <div className="artist-frame">
-            <div className="artist-frame__media">
-              <Image
-                src="/images/larissa-artista.jpg"
-                alt="Larissa, tatuadora especialista em traço fino e mini realismo"
-                width={520}
-                height={580}
-              />
-              <div className="artist-frame__gradient" aria-hidden="true" />
-              <div className="artist-frame__caption">
-                <strong>Larissa</strong>
-                <span>{SITE.instagramHandle} · {SITE.location}</span>
-              </div>
+      <div className="ed-quotes">
+        {PILLARS.map((item, i) => (
+          <article
+            key={item.label}
+            className="ed-quote-card"
+            data-anime="fade-up"
+            style={{ transitionDelay: `${i * 90}ms` }}
+          >
+            <span className="ed-quote-mark" aria-hidden="true">“</span>
+            <p className="ed-quote-text">{item.quote}</p>
+            <div className="ed-quote-foot">
+              <strong>{item.label}</strong>
+              <span>{item.meta}</span>
             </div>
-            <div className="artist-frame__badge">100% feminino</div>
-          </div>
-        </div>
-
-        <div className="stack attendance-content" style={{ gap: 28 }}>
-          <div className="stack" style={{ gap: 14 }} data-anime="fade-up">
-            <div className="eyebrow">A artista · Atendimento exclusivo feminino</div>
-            <h2 className="h2">
-              Um espaço pensado para <em>mulheres</em>
-            </h2>
-            <p className="lead">
-              Acolhimento, escuta e precisão em cada detalhe. Do primeiro rascunho
-              à cicatrização, tudo é pensado para você se sentir segura e à vontade.
-            </p>
-          </div>
-
-          <div className="facts">
-            {FACTS.map((fact, i) => (
-              <div
-                key={fact.title}
-                className="fact-item"
-                data-anime="fade-up"
-                style={{ transitionDelay: `${(i + 1) * 100}ms` }}
-              >
-                <strong>{fact.title}</strong>
-                <span>{fact.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

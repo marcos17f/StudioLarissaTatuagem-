@@ -15,14 +15,20 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <Styles />
-        <Process />
-        <Gallery />
-        <Attendance />
-        <QuoteForm />
-        <Booking />
+        <div className="container editorial-wrap">
+          <div className="editorial-frame">
+            <Gallery />
+            <div className="editorial-split">
+              <Process />
+              <Styles />
+            </div>
+            <Attendance />
+            <QuoteForm />
+            <Booking />
+            <Footer />
+          </div>
+        </div>
       </main>
-      <Footer />
       <MotionEngine />
     </>
   );

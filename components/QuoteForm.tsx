@@ -7,7 +7,6 @@ import {
   QUOTE_TYPES,
 } from "@/lib/data";
 import { buildQuoteMessage, whatsappLink } from "@/lib/whatsapp";
-import { BotanicalOrnament } from "./BotanicalOrnament";
 import { ChipGroup } from "./Chip";
 
 export function QuoteForm() {
@@ -26,27 +25,28 @@ export function QuoteForm() {
   );
 
   return (
-    <section id="orcamento" className="section section-rel">
-      <BotanicalOrnament
-        variant="branch"
-        position="right"
-        parallaxAxis="y"
-        parallaxSpeed={0.28}
-        className="botanical--quote"
-      />
-
-      <div className="container stack" style={{ gap: 32, position: "relative", zIndex: 1 }}>
-        <div className="stack" style={{ gap: 6 }} data-anime="fade-down">
-          <div className="eyebrow">Orçamento</div>
-          <h2 className="h2">A mensagem já chega completa</h2>
-          <p className="lead" style={{ marginTop: 8, maxWidth: 620 }}>
-            Região, tamanho e referência chegam organizados no WhatsApp. Menos
-            perguntas repetidas para a Larissa, resposta mais rápida para você.
-          </p>
+    <section id="orcamento" className="ed-band">
+      <div className="ed-band__head" data-anime="fade-down">
+        <div className="ed-kicker">
+          <span>Peça seu orçamento</span>
+          <span className="ed-star" aria-hidden="true">✦</span>
         </div>
+        <span className="ed-kicker__muted">A mensagem já chega organizada no WhatsApp</span>
+      </div>
 
-        <div className="form-layout">
-          <div className="form" data-anime="fade-up">
+      <div className="ed-two-col">
+        <div className="ed-col ed-col--form" data-anime="fade-up">
+          <div className="ed-intro">
+            <h2 className="ed-h2">
+              Conte a sua <em>ideia</em>
+            </h2>
+            <p className="ed-lead">
+              Região, tamanho e referência já saem prontos para a Larissa — menos
+              idas e vindas, resposta mais rápida para você.
+            </p>
+          </div>
+
+          <div className="form">
             <ChipGroup label="Tipo de trabalho" options={QUOTE_TYPES} value={type} onChange={setType} />
             <ChipGroup label="Região do corpo" options={QUOTE_REGIONS} value={region} onChange={setRegion} />
             <ChipGroup label="Tamanho aproximado" options={QUOTE_SIZES} value={size} onChange={setSize} />
@@ -75,29 +75,35 @@ export function QuoteForm() {
               />
             </div>
           </div>
+        </div>
 
-          <aside
-            className="panel"
-            aria-live="polite"
-            data-anime="fade-up"
-            style={{ transitionDelay: "120ms" }}
-          >
-            <div className="eyebrow">Mensagem que a Larissa recebe</div>
+        <aside
+          className="ed-col ed-col--panel"
+          aria-live="polite"
+          data-anime="fade-up"
+          style={{ transitionDelay: "100ms" }}
+        >
+          <div className="panel">
+            <div className="ed-kicker">
+              <span>Prévia da mensagem</span>
+              <span className="ed-star" aria-hidden="true">✦</span>
+            </div>
             <div className="preview">{message}</div>
             <a
-              className="btn btn--ribbon"
+              className="pill-btn pill-btn--solid"
               href={whatsappLink(message)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Enviar pelo WhatsApp <span className="btn__arrow" aria-hidden="true">→</span>
+              <span>Enviar pelo WhatsApp</span>
+              <span className="pill-btn__star" aria-hidden="true">✦</span>
             </a>
             <p className="note" style={{ margin: 0 }}>
-              O botão abre o WhatsApp da Larissa com essa mensagem pronta. Na
-              versão final, a imagem de referência pode ser enviada junto.
+              Abre o WhatsApp da Larissa com a mensagem pronta. Você pode enviar
+              a foto de referência logo em seguida.
             </p>
-          </aside>
-        </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

@@ -95,23 +95,24 @@ export function Gallery() {
   };
 
   return (
-    <section id="galeria" className="container section stack" style={{ gap: 28 }}>
-      <div className="gallery-head" data-anime="fade-down">
-        <div className="stack" style={{ gap: 6 }}>
-          <div className="eyebrow">Trabalhos da Larissa · {GALLERY.length} tatuagens</div>
-          <h2 className="h2">A galeria</h2>
+    <section id="galeria" className="ed-band">
+      <div className="ed-band__head" data-anime="fade-down">
+        <div className="ed-kicker">
+          <span>Trabalhos selecionados</span>
+          <span className="ed-star" aria-hidden="true">✦</span>
+          <span className="ed-kicker__count">{GALLERY.length} obras</span>
         </div>
         <a
           href={SITE.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline"
+          className="ed-link"
         >
-          Ver mais no Instagram →
+          Ver todos no Instagram <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div className="gallery-toolbar" data-anime="fade-up">
+      <div className="ed-gallery-toolbar" data-anime="fade-up">
         <div className="chips gallery-filters" role="group" aria-label="Filtrar trabalhos">
           {FILTERS.map((option) => (
             <button
@@ -131,70 +132,66 @@ export function Gallery() {
         </p>
       </div>
 
-      <div className="grid gallery-grid" key={filter}>
-        {visibleItems.map((item, idx) => (
-          <figure
-            key={item.src}
-            className="tile tile--appear"
-            style={{ animationDelay: `${(idx % PAGE_SIZE) * 35}ms` }}
-          >
-            <button
-              type="button"
-              className="tile__trigger"
-              aria-label={`Ampliar foto: ${item.title}`}
-              onClick={() => setLightboxIndex(idx)}
+      <div className="ed-grid" key={filter}>
+        {visibleItems.map((item, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          return (
+            <figure
+              key={item.src}
+              className="ed-card tile--appear"
+              style={{ animationDelay: `${(idx % PAGE_SIZE) * 35}ms` }}
             >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                width={320}
-                height={400}
-                loading="lazy"
-                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
-              />
-              <span className="tile__overlay" aria-hidden="true">
-                <span className="tile__zoom-pill">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m21 21-4.3-4.3" />
-                    <path d="M11 8v6M8 11h6" />
-                  </svg>
-                  Ampliar
+              <div className="ed-card__top">
+                <span className="ed-card__num">{num}</span>
+                <div className="ed-card__titles">
+                  <strong title={item.title}>{item.title}</strong>
+                  <span>{item.category}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="tile__trigger"
+                aria-label={`Ampliar foto ${num}: ${item.title}`}
+                onClick={() => setLightboxIndex(idx)}
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={340}
+                  height={425}
+                  loading="lazy"
+                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
+                />
+                <span className="tile__overlay" aria-hidden="true">
+                  <span className="tile__zoom-pill">Ampliar ✦</span>
                 </span>
-              </span>
-            </button>
-            <figcaption className="tile__caption">
-              <strong title={item.title}>{item.title}</strong>
-              <span>{item.category}</span>
-            </figcaption>
-          </figure>
-        ))}
+              </button>
+
+              <div className="ed-card__tags">
+                <span className="ed-tag">{item.category}</span>
+                <span className="ed-tag">Traço fino</span>
+              </div>
+            </figure>
+          );
+        })}
       </div>
 
-      <div className="gallery-actions">
+      <div className="ed-gallery-actions">
         {remaining > 0 ? (
           <>
             <button
               type="button"
-              className="btn btn--ribbon"
+              className="pill-btn"
               onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
             >
-              Ver mais trabalhos (+{Math.min(PAGE_SIZE, remaining)}){" "}
-              <span className="btn__arrow" aria-hidden="true">↓</span>
+              <span>Ver mais trabalhos (+{Math.min(PAGE_SIZE, remaining)})</span>
+              <span className="pill-btn__star" aria-hidden="true">✦</span>
             </button>
             {remaining > PAGE_SIZE && (
               <button
                 type="button"
-                className="chip"
+                className="ed-ghost-btn"
                 onClick={() => setVisibleCount(items.length)}
               >
                 Ver todas ({items.length})
@@ -205,7 +202,7 @@ export function Gallery() {
           items.length > PAGE_SIZE && (
             <button
               type="button"
-              className="chip"
+              className="ed-ghost-btn"
               onClick={() => {
                 setVisibleCount(PAGE_SIZE);
                 smoothScrollTo("#galeria");
@@ -289,10 +286,11 @@ export function Gallery() {
               </div>
               <button
                 type="button"
-                className="btn btn--ribbon lightbox__cta"
+                className="pill-btn pill-btn--solid lightbox__cta"
                 onClick={handleQuoteFromLightbox}
               >
-                Quero uma parecida <span className="btn__arrow" aria-hidden="true">→</span>
+                <span>Quero uma parecida</span>
+                <span className="pill-btn__star" aria-hidden="true">✦</span>
               </button>
             </div>
           </div>

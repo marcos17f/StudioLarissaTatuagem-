@@ -7,10 +7,9 @@ import { Sparkle } from "./Icons";
 
 const LINKS = [
   { href: "#topo", label: "Início" },
-  { href: "#estilos", label: "Estilos" },
-  { href: "#processo", label: "Como funciona" },
-  { href: "#galeria", label: "Galeria" },
-  { href: "#atendimento", label: "A artista" },
+  { href: "#galeria", label: "Portfólio" },
+  { href: "#processo", label: "Processo" },
+  { href: "#atendimento", label: "Atendimento" },
   { href: "#orcamento", label: "Orçamento" },
   { href: "#agendar", label: "Agendar" },
 ] as const;
@@ -75,8 +74,8 @@ export function Header() {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container header">
           <a href="#topo" className="brand" onClick={(e) => handleNavClick(e, "#topo")}>
-            <Sparkle size={26} className="brand__icon" />
-            {SITE.name}
+            <Sparkle size={20} className="brand__icon" />
+            <span>{SITE.name}</span>
           </a>
 
           <nav className="nav" aria-label="Principal">
@@ -91,6 +90,14 @@ export function Header() {
               </a>
             ))}
           </nav>
+
+          <a
+            href="#orcamento"
+            className="header__pill"
+            onClick={(e) => handleNavClick(e, "#orcamento")}
+          >
+            Orçamento <span aria-hidden="true">✦</span>
+          </a>
 
           <button
             type="button"
@@ -125,7 +132,7 @@ export function Header() {
       >
         <div className="drawer__header">
           <div className="drawer__brand">
-            <Sparkle size={22} className="brand__icon" />
+            <Sparkle size={20} className="brand__icon" />
             <span>{SITE.name}</span>
           </div>
           <button
@@ -157,15 +164,20 @@ export function Header() {
         <a
           href="#orcamento"
           tabIndex={menuOpen ? 0 : -1}
-          className="btn btn--ribbon drawer__cta"
+          className="pill-btn pill-btn--solid drawer__cta"
           onClick={(e) => handleNavClick(e, "#orcamento")}
         >
-          Pedir orçamento <span className="btn__arrow" aria-hidden="true">→</span>
+          Pedir orçamento <span className="pill-btn__star" aria-hidden="true">✦</span>
         </a>
 
         <div className="drawer__meta">
           <span>{SITE.location}</span>
-          <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={menuOpen ? 0 : -1}
+          >
             {SITE.instagramHandle}
           </a>
         </div>

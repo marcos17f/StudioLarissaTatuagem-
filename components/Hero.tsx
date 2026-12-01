@@ -2,36 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { SITE } from "@/lib/data";
 import { BotanicalOrnament } from "./BotanicalOrnament";
-
-const HERO_SLIDES = [
-  {
-    src: "/images/borboleta-costas.jpg",
-    alt: "Fechamento de costas com borboleta e flores em traço fino",
-    caption: "Fechamento · Borboleta & flores",
-  },
-  {
-    src: "/images/gueixa-costas.jpg",
-    alt: "Gueixa com máscara kitsune e flores nas costas",
-    caption: "Fechamento · Gueixa & flores",
-  },
-  {
-    src: "/images/leao-braco.jpg",
-    alt: "Tatuagem de leoa e filhote com flores no braço",
-    caption: "Mini realismo · Leoa & flores",
-  },
-  {
-    src: "/images/girassol-ombro.jpg",
-    alt: "Girassol e lírios em traço fino no ombro e braço",
-    caption: "Traço fino · Girassol & lírios",
-  },
-] as const;
 
 function AnimatedStat({
   target,
   prefix = "",
   suffix = "",
-  duration = 1200,
+  duration = 1100,
 }: {
   target: number;
   prefix?: string;
@@ -79,172 +57,97 @@ function AnimatedStat({
 }
 
 export function Hero() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || paused) return;
-
-    const timer = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5200);
-
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
-  const go = (delta: number) => {
-    setIndex((prev) => (prev + delta + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
-
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
-    setPaused(true);
-  };
-
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const startX = touchStartX.current;
-    const endX = event.changedTouches[0]?.clientX ?? null;
-    touchStartX.current = null;
-    setPaused(false);
-    if (startX === null || endX === null) return;
-    const diff = startX - endX;
-    if (Math.abs(diff) > 40) {
-      go(diff > 0 ? 1 : -1);
-    }
-  };
-
-  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const rx = (event.clientX - rect.left) / rect.width - 0.5;
-    const ry = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: rx * 10, y: ry * -10 });
-  };
-
-  const resetTilt = () => setTilt({ x: 0, y: 0 });
-
   return (
-    <section id="topo" className="hero-section">
-      <div className="hero-glow" aria-hidden="true" />
+    <section id="topo" className="mag-hero">
+      <div className="mag-hero__bg" aria-hidden="true" />
       <BotanicalOrnament
         variant="branch"
         position="left"
         parallaxAxis="y"
         parallaxSpeed={0.22}
-        className="botanical--hero"
+        className="botanical--hero-left"
+      />
+      <BotanicalOrnament
+        variant="spray"
+        position="right"
+        parallaxAxis="y"
+        parallaxSpeed={-0.2}
+        className="botanical--hero-right"
       />
 
-      <div className="container hero">
-        <div className="hero__text">
-          <h1 className="hero__title hero-enter" style={{ animationDelay: "60ms" }}>
-            Traço fino para contar a sua <em>história</em>
-          </h1>
-          <p className="hero__tags hero-enter" style={{ animationDelay: "160ms" }}>
-            Traço fino · Mini realismo · Fechamentos de costas
-          </p>
-          <p className="hero__lead hero-enter" style={{ animationDelay: "240ms" }}>
-            Atendimento exclusivo feminino. Peça seu orçamento já com região,
-            tamanho e referência e garanta o horário com sinal.
-          </p>
-          <div className="hero-enter" style={{ animationDelay: "320ms" }}>
-            <a href="#orcamento" className="btn btn--ribbon">
-              Pedir orçamento <span className="btn__arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <div className="stats hero-enter" style={{ animationDelay: "420ms" }}>
-            <div>
-              <AnimatedStat target={16} prefix="+" suffix=" mil" />
-              <span>seguidores</span>
-            </div>
-            <div>
-              <AnimatedStat target={5} duration={900} />
-              <span>prêmios</span>
-            </div>
-            <div>
-              <AnimatedStat target={100} suffix="%" duration={1100} />
-              <span>atendimento feminino</span>
-            </div>
-          </div>
+      <div className="container mag-hero__inner">
+        <div className="mag-hero__meta hero-enter" style={{ animationDelay: "40ms" }}>
+          <span>Traço fino &amp; mini realismo</span>
+          <span>Atendimento exclusivo feminino</span>
         </div>
 
-        <div className="hero__photo hero-enter" style={{ animationDelay: "200ms" }}>
+        <div className="mag-hero__stage">
+          <h1 className="mag-hero__wordmark hero-enter" style={{ animationDelay: "100ms" }}>
+            <span aria-hidden="true">PORTFÓLIO</span>
+            <span className="sr-only">
+              Larissa Tattoo — Portfólio de traço fino, mini realismo e fechamentos em Águas Claras, Brasília
+            </span>
+          </h1>
+
           <div
-            className="frame"
-            aria-roledescription="carrossel"
-            aria-label="Destaques do portfólio"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => {
-              setPaused(false);
-              resetTilt();
-            }}
-            onMouseMove={handleMouseMove}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            style={{
-              transform: `perspective(1000px) rotateX(${tilt.y.toFixed(2)}deg) rotateY(${tilt.x.toFixed(2)}deg)`,
-            }}
+            className="mag-hero__portrait hero-enter"
+            style={{ animationDelay: "180ms" }}
           >
-            <div className="frame__viewport">
-              {HERO_SLIDES.map((slide, i) => {
-                const isActive = i === index;
-                return (
-                  <div
-                    key={slide.src}
-                    className={`frame__slide ${isActive ? "is-active" : ""}`}
-                    aria-hidden={!isActive}
-                  >
-                    <Image
-                      src={slide.src}
-                      alt={slide.alt}
-                      width={440}
-                      height={550}
-                      priority={i === 0}
-                    />
-                  </div>
-                );
-              })}
+            <Image
+              src="/images/larissa-hero.png"
+              alt="Larissa, tatuadora especialista em traço fino e mini realismo"
+              width={820}
+              height={778}
+              priority
+              className="mag-hero__img"
+            />
+          </div>
 
-              <div className="frame__gradient" aria-hidden="true" />
+          <div className="mag-hero__left hero-enter" style={{ animationDelay: "260ms" }}>
+            <p className="mag-hero__manifesto">
+              Traços finos que contam a sua história na pele.
+            </p>
+            <a href="#orcamento" className="pill-btn">
+              <span>Agenda aberta</span>
+              <span className="pill-btn__star" aria-hidden="true">✦</span>
+            </a>
+            <div className="mag-hero__signature" aria-hidden="true">
+              Larissa Tattoo
+            </div>
+          </div>
 
-              <div className="frame__caption" aria-live="polite">
-                {HERO_SLIDES[index].caption}
+          <div className="mag-hero__right hero-enter" style={{ animationDelay: "320ms" }}>
+            <p className="mag-hero__bio">
+              Tatuadora especialista em traço fino, mini realismo e coberturas
+              delicadas. Cada projeto nasce sob medida para o seu corpo.
+            </p>
+
+            <div className="mag-hero__location">
+              <div>
+                <strong>Águas Claras</strong>
+                <span>Brasília · DF</span>
               </div>
-
-              <button
-                type="button"
-                className="frame__arrow frame__arrow--prev"
-                aria-label="Foto anterior"
-                onClick={() => go(-1)}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m15 18-6-6 6-6" />
+              <span className="mag-hero__globe" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+                  <path d="M2.8 9.2h18.4M2.8 14.8h18.4" />
                 </svg>
-              </button>
-              <button
-                type="button"
-                className="frame__arrow frame__arrow--next"
-                aria-label="Próxima foto"
-                onClick={() => go(1)}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
+              </span>
+            </div>
 
-              <div className="frame__dots" role="tablist" aria-label="Selecionar destaque">
-                {HERO_SLIDES.map((slide, i) => (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === index}
-                    aria-label={`Destaque ${i + 1}: ${slide.caption}`}
-                    className={`frame__dot ${i === index ? "is-active" : ""}`}
-                    onClick={() => setIndex(i)}
-                  />
-                ))}
+            <div className="mag-hero__stats">
+              <div>
+                <AnimatedStat target={16} prefix="+" suffix="k" />
+                <span>{SITE.instagramHandle}</span>
+              </div>
+              <div>
+                <AnimatedStat target={5} duration={850} />
+                <span>prêmios</span>
+              </div>
+              <div>
+                <AnimatedStat target={100} suffix="%" duration={1000} />
+                <span>feminino</span>
               </div>
             </div>
           </div>

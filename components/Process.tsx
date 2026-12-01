@@ -1,57 +1,67 @@
-import type { ReactNode } from "react";
-import { Calendar, Chat, CheckCircle } from "./Icons";
+import Image from "next/image";
 
-interface Step {
-  icon: ReactNode;
-  title: string;
-  text: string;
-}
-
-const STEPS: Step[] = [
+const STEPS = [
   {
-    icon: <Chat size={44} />,
-    title: "1. Peça o orçamento",
-    text: "Conte a ideia, a região e o tamanho. A mensagem já chega organizada.",
+    num: "01",
+    title: "Orçamento",
+    text: "Conte a ideia, a região do corpo e o tamanho aproximado pelo formulário.",
   },
   {
-    icon: <Calendar size={44} />,
-    title: "2. Escolha o horário",
-    text: "A Larissa aprova o desenho e você escolhe a data disponível.",
+    num: "02",
+    title: "Desenho autoral",
+    text: "Cada composição é ajustada sob medida para fluir com a anatomia da pele.",
   },
   {
-    icon: <CheckCircle size={44} />,
-    title: "3. Confirme com o sinal",
-    text: "O sinal por Pix reserva o seu horário e reduz as faltas.",
+    num: "03",
+    title: "Horário & sinal",
+    text: "Escolha a data disponível e confirme a reserva com o sinal via Pix.",
   },
-];
+  {
+    num: "04",
+    title: "Sessão & cuidados",
+    text: "Atendimento individual acolhedor e guia completo de cicatrização.",
+  },
+] as const;
 
 export function Process() {
   return (
-    <section id="processo" className="process-wrap">
-      <div className="process">
-        <div className="container process__inner">
-          <div className="process__title" data-anime="fade-up">
-            <h2>Agende sua tatuagem</h2>
-            <p>Um processo simples, da ideia à pele</p>
-          </div>
-          <div className="steps">
-            {STEPS.map((step, i) => (
-              <div
-                key={step.title}
-                className="step"
-                data-anime="fade-up"
-                style={{ transitionDelay: `${(i + 1) * 110}ms` }}
-              >
-                <span className="step__icon">{step.icon}</span>
-                <strong>{step.title}</strong>
-                <span>{step.text}</span>
+    <section id="processo" className="ed-process">
+      <div className="ed-kicker" data-anime="fade-down">
+        <span>Meu processo</span>
+        <span className="ed-star" aria-hidden="true">✦</span>
+      </div>
+
+      <div className="ed-process__body">
+        <ol className="ed-process__list">
+          {STEPS.map((step, i) => (
+            <li
+              key={step.num}
+              className="ed-process__item"
+              data-anime="fade-up"
+              style={{ transitionDelay: `${i * 80}ms` }}
+            >
+              <span className="ed-process__num">{step.num}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
               </div>
-            ))}
-          </div>
-          <div data-anime="fade-up" style={{ transitionDelay: "380ms" }}>
-            <a href="#orcamento" className="btn btn--dark btn--ribbon">
-              Pedir orçamento <span className="btn__arrow" aria-hidden="true">→</span>
-            </a>
+            </li>
+          ))}
+        </ol>
+
+        <div className="ed-process__emblem" data-anime="fade-up" style={{ transitionDelay: "180ms" }}>
+          <div className="ed-orbit">
+            <div className="ed-orbit__bloom">
+              <Image
+                src="/images/peonias-ombro.jpg"
+                alt="Detalhe floral em traço fino da Larissa"
+                width={260}
+                height={260}
+              />
+            </div>
+            <p className="ed-orbit__quote">
+              Um processo cuidadoso para resultados que permanecem bonitos na pele.
+            </p>
           </div>
         </div>
       </div>
