@@ -19,6 +19,7 @@ export function Gallery() {
   const [filter, setFilter] = useState<Filter>("Todas");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const counts = useMemo(() => {
@@ -61,9 +62,12 @@ export function Gallery() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setLightboxIndex(null);
+        setZoomed(false);
       } else if (event.key === "ArrowRight") {
+        setZoomed(false);
         setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
       } else if (event.key === "ArrowLeft") {
+        setZoomed(false);
         setLightboxIndex((prev) =>
           prev === null ? null : (prev - 1 + items.length) % items.length,
         );
@@ -78,19 +82,26 @@ export function Gallery() {
   }, [lightboxIndex, items.length]);
 
   const stepLightbox = (delta: number) => {
+    setZoomed(false);
     setLightboxIndex((prev) =>
       prev === null ? null : (prev + delta + items.length) % items.length,
     );
+  };
+
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+    setZoomed(false);
   };
 
   const handleFilterChange = (option: Filter) => {
     setFilter(option);
     setVisibleCount(PAGE_SIZE);
     setLightboxIndex(null);
+    setZoomed(false);
   };
 
   const handleQuoteFromLightbox = () => {
-    setLightboxIndex(null);
+    closeLightbox();
     window.setTimeout(() => smoothScrollTo("#orcamento"), 80);
   };
 
@@ -220,41 +231,55 @@ export function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-label={`Visualizando ${activeItem.title}`}
-          onClick={() => setLightboxIndex(null)}
+          onClick={closeLightbox}
         >
-          <div className="lightbox__content" onClick={(event) => event.stopPropagation()}>
+          {items.length > 1 && (
             <button
               type="button"
-              className="lightbox__close"
-              aria-label="Fechar visualização"
-              onClick={() => setLightboxIndex(null)}
+              className="lightbox__nav lightbox__nav--prev"
+              aria-label="Foto anterior"
+              onClick={(event) => {
+                event.stopPropagation();
+                stepLightbox(-1);
+              }}
             >
-              ×
+              ‹
             </button>
+          )}
 
-            {items.length > 1 && (
-              <>
+          <div className="lightbox__content" onClick={(event) => event.stopPropagation()}>
+            <div className="lightbox__head">
+              <div className="lightbox__author">
+                <Image
+                  src="/images/larissa-artista.jpg"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="lightbox__avatar"
+                />
+                <div>
+                  <strong>{SITE.instagramHandle}</strong>
+                  <span>{SITE.location}</span>
+                </div>
+              </div>
+              <div className="lightbox__head-right">
+                <span className="lightbox__counter">
+                  {lightboxIndex + 1} / {items.length}
+                </span>
                 <button
                   type="button"
-                  className="lightbox__nav lightbox__nav--prev"
-                  aria-label="Foto anterior"
-                  onClick={() => stepLightbox(-1)}
+                  className="lightbox__close"
+                  aria-label="Fechar visualização"
+                  onClick={closeLightbox}
                 >
-                  ‹
+                  ×
                 </button>
-                <button
-                  type="button"
-                  className="lightbox__nav lightbox__nav--next"
-                  aria-label="Próxima foto"
-                  onClick={() => stepLightbox(1)}
-                >
-                  ›
-                </button>
-              </>
-            )}
+              </div>
+            </div>
 
             <div
-              className="lightbox__stage"
+              className={`lightbox__stage ${zoomed ? "is-zoomed" : ""}`}
+              onClick={() => setZoomed((prev) => !prev)}
               onTouchStart={(event) => {
                 touchStartX.current = event.touches[0]?.clientX ?? null;
               }}
@@ -271,18 +296,20 @@ export function Gallery() {
                 key={activeItem.src}
                 src={activeItem.src}
                 alt={activeItem.alt}
-                width={900}
-                height={1125}
+                width={1080}
+                height={1440}
+                unoptimized
                 className="lightbox__img"
               />
+              <span className="lightbox__zoom-hint" aria-hidden="true">
+                {zoomed ? "Toque para reduzir" : "Toque para ampliar"}
+              </span>
             </div>
 
             <div className="lightbox__bar">
               <div>
                 <strong>{activeItem.title}</strong>
-                <span>
-                  {activeItem.category} · {lightboxIndex + 1} / {items.length}
-                </span>
+                <span>{activeItem.category}</span>
               </div>
               <button
                 type="button"
@@ -294,6 +321,20 @@ export function Gallery() {
               </button>
             </div>
           </div>
+
+          {items.length > 1 && (
+            <button
+              type="button"
+              className="lightbox__nav lightbox__nav--next"
+              aria-label="Próxima foto"
+              onClick={(event) => {
+                event.stopPropagation();
+                stepLightbox(1);
+              }}
+            >
+              ›
+            </button>
+          )}
         </div>
       )}
     </section>
