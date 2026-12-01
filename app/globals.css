@@ -467,15 +467,50 @@ img { max-width: 100%; }
 .mag-hero__portrait {
   position: relative;
   z-index: 2;
-  width: min(560px, 86%);
+  width: min(540px, 92%);
   display: flex;
   justify-content: center;
+  pointer-events: none;
+}
+.mag-hero__vignette {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 48%,
+    #000000 42%,
+    rgba(0, 0, 0, 0.72) 64%,
+    rgba(0, 0, 0, 0.2) 82%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 48%,
+    #000000 42%,
+    rgba(0, 0, 0, 0.72) 64%,
+    rgba(0, 0, 0, 0.2) 82%,
+    transparent 100%
+  );
+}
+.mag-hero__vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 54% 56% at 50% 46%,
+    transparent 42%,
+    rgba(35, 8, 15, 0.45) 74%,
+    rgba(11, 8, 10, 0.94) 100%
+  );
   pointer-events: none;
 }
 .mag-hero__img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  filter: contrast(1.06) saturate(0.92) brightness(0.95);
 }
 
 .mag-hero__left {
@@ -530,7 +565,7 @@ img { max-width: 100%; }
   align-items: center;
   gap: 12px;
 }
-.mag-hero__location strong {
+.mag-hero__location > div strong {
   display: block;
   font-size: 11px;
   font-weight: 600;
@@ -538,7 +573,7 @@ img { max-width: 100%; }
   text-transform: uppercase;
   color: var(--champagne);
 }
-.mag-hero__location span {
+.mag-hero__location > div span {
   display: block;
   font-size: 11px;
   letter-spacing: 0.16em;

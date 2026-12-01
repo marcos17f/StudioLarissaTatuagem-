@@ -90,15 +90,16 @@ export function Hero() {
             className="mag-hero__portrait hero-enter"
             style={{ animationDelay: "100ms" }}
           >
-            <Image
-              src="/images/larissa-hero.png"
-              alt="Larissa, tatuadora especialista em traço fino e mini realismo"
-              width={840}
-              height={781}
-              priority
-              unoptimized
-              className="mag-hero__img"
-            />
+            <div className="mag-hero__vignette">
+              <Image
+                src="/images/larissa-artista.jpg"
+                alt="Larissa, tatuadora especialista em traço fino e mini realismo"
+                width={640}
+                height={660}
+                priority
+                className="mag-hero__img"
+              />
+            </div>
           </div>
 
           <div className="mag-hero__left hero-enter" style={{ animationDelay: "200ms" }}>
